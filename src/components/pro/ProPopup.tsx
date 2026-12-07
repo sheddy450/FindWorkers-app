@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { PRO_POPUP } from "@/lib/pro/popup-config";
 import { POPUP_STORAGE_KEY } from "@/lib/pro/nudge-shared";
-import { CONSENT_EVENT, PIXEL_ID, readConsent, track } from "@/lib/meta/pixel";
+import { CONSENT_EVENT, readConsent, track } from "@/lib/meta/pixel";
 
 /**
  * The Pro ad, as a pop-up on the home page for signed-in artisans (where they land after login). The server decides who gets it (src/lib/pro/nudge.ts:
@@ -27,7 +27,7 @@ export function ProPopup() {
     let timer: ReturnType<typeof setTimeout> | undefined;
     const start = () => { timer = setTimeout(() => setOpen(true), 400); };
     // The cookie banner is showing: wait until the visitor has answered it, so two pop-ups never stack.
-    if (PIXEL_ID && readConsent() === null) {
+    if (readConsent() === null) {
       const onChoice = () => { window.removeEventListener(CONSENT_EVENT, onChoice); start(); };
       window.addEventListener(CONSENT_EVENT, onChoice);
       return () => { window.removeEventListener(CONSENT_EVENT, onChoice); clearTimeout(timer); };

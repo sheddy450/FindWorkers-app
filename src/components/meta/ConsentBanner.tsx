@@ -1,17 +1,16 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { CONSENT_OPEN_EVENT, PIXEL_ID, readConsent, writeConsent } from "@/lib/meta/pixel";
+import { CONSENT_OPEN_EVENT, readConsent, writeConsent } from "@/lib/meta/pixel";
 
 /**
  * Cookie choice, asked once (NDPA 2023: tracking only with consent). Nothing is sent to Meta until
- * "Accept"; "No thanks" is just as easy and the site works the same either way. The footer's
- * "Cookie choices" link brings this back. Hidden when no Pixel is configured (there's nothing to ask).
+ * "Accept" (the same choice also gates Goji visitor analytics); "No thanks" is just as easy and the site works
+ * the same either way. The footer's "Cookie choices" link brings this back.
  */
 export function ConsentBanner() {
   const [open, setOpen] = useState(false);
   useEffect(() => {
-    if (!PIXEL_ID) return;
     if (readConsent() === null) setOpen(true);
     const show = () => setOpen(true);
     window.addEventListener(CONSENT_OPEN_EVENT, show);
@@ -23,7 +22,7 @@ export function ConsentBanner() {
     <section role="region" aria-label="Cookie choices"
       className="fixed inset-x-3 bottom-[5.5rem] z-[70] mx-auto max-w-lg rounded-[18px] bg-white p-3.5 text-ink shadow-[0_20px_50px_-20px_rgba(0,0,0,0.45)] ring-1 ring-line sm:bottom-6">
       <p className="text-sm leading-snug">
-        Can we use Meta (Facebook) cookies to measure our ads? The site works the same either way.{" "}
+        Can we use cookies from Meta (Facebook) and a visitor-analytics tool to measure our ads and see how people find us? The site works the same either way.{" "}
         <Link href="/privacy#cookies" className="font-semibold text-brand fw-link hover:text-brand-700">Learn more</Link>
       </p>
       <div className="mt-2.5 grid grid-cols-2 gap-2">
@@ -36,7 +35,6 @@ export function ConsentBanner() {
 
 /** Footer link that re-opens the banner, so people can change their mind at any time. */
 export function CookieChoicesLink() {
-  if (!PIXEL_ID) return null;
   return (
     <button type="button" onClick={() => window.dispatchEvent(new Event(CONSENT_OPEN_EVENT))} className="hover:text-brand">Cookie choices</button>
   );

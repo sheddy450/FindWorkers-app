@@ -9,6 +9,7 @@ import { currentUser } from "@/lib/auth/session";
 import { NavProgress } from "@/components/NavProgress";
 import { MetaPixel } from "@/components/meta/MetaPixel";
 import { ConsentBanner } from "@/components/meta/ConsentBanner";
+import { GojiberryConsent } from "@/components/GojiberryConsent";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/seo/site";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -31,7 +32,13 @@ export default async function Root({ children }: { children: React.ReactNode }) 
   const me = await currentUser();
   return (
     <html lang="en-NG">
-      <head>{META_DOMAIN_CODE ? <meta name="facebook-domain-verification" content={META_DOMAIN_CODE} /> : null}</head>
+      <head>
+        {META_DOMAIN_CODE ? <meta name="facebook-domain-verification" content={META_DOMAIN_CODE} /> : null}
+        {/* Goji Website visitors. Consent mode: the stub below holds tracking back until <GojiberryConsent />
+            calls window.GojiberryVisitors.init() after the visitor taps "Accept" on the cookie banner. */}
+        <script dangerouslySetInnerHTML={{ __html: "window.GojiberryVisitors=window.GojiberryVisitors||{init:function(){window.GojiberryVisitors.initCalled=true}};" }} />
+        <script async src="https://visitor.wv.gojiberry.ai/wv.js?uid=83401&aid=48430" />
+      </head>
       <body>
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:m-2 focus:rounded-ctl focus:bg-white focus:p-3">Skip to content</a>
       <Suspense fallback={null}><NavProgress /></Suspense>
@@ -41,6 +48,7 @@ export default async function Root({ children }: { children: React.ReactNode }) 
         <div id="main" className="pb-20">{children}<Footer /></div>
         <BottomNav role={me?.role} />
         <ConsentBanner />
+        <GojiberryConsent />
       </BackNavProvider></ToastProvider>
     </body></html>
   );
