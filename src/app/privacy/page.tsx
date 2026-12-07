@@ -47,11 +47,11 @@ export default function Privacy() {
         <li><strong>Other users:</strong> customers see an artisan&apos;s public profile. Phone numbers are shown only to signed-in users who ask to contact or hire. ID documents are never shown to customers.</li>
         <li><strong>Our team:</strong> to review verifications, photos and reports.</li>
         <li><strong>Service providers</strong> who run parts of the site for us: hosting (Vercel), database (Neon), file storage, email and payments. They may only use your data to provide that service.</li>
-        <li><strong>Meta (Facebook and Instagram):</strong> only if you accept cookies. See the next section.</li>
+        <li><strong>Meta (Facebook and Instagram)</strong> and <strong>Gojiberry (visitor analytics):</strong> only if you accept cookies. See the next section.</li>
         <li>We do not sell your personal information.</li>
       </ul>
 
-      <H id="cookies">Cookies and Meta</H>
+      <H id="cookies">Cookies, Meta and visitor analytics</H>
       <p className="mt-2">
         We always use one essential cookie to keep you logged in, and one to remember your cookie choice.
       </p>
@@ -60,6 +60,10 @@ export default function Privacy() {
         FindWorkers or takes an action such as creating an account, posting a job or booking an artisan, so we can see which
         ads work and show them to people likely to need us. For those actions our server also tells Meta directly, sending
         your email and phone number only in a scrambled (hashed) form. Meta handles this data under its own privacy policy.
+      </p>
+      <p className="mt-2">
+        Accepting also lets us run Gojiberry&apos;s website-visitor analytics, which records which pages are visited and
+        how visitors reach FindWorkers, so we can understand who is interested in the site. It runs under Gojiberry&apos;s own privacy policy.
       </p>
       <p className="mt-2">
         If you tap <strong>No thanks</strong>, none of this happens and the site works exactly the same. You can change your
